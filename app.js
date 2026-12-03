@@ -16,80 +16,109 @@ const SONGS = [
   {
     id: 'zeldas-lullaby',
     title: "Zelda's Lullaby",
-    tempoMs: 480,
-    notes: ['6', '8', '5', '6', '8', '5', '6', '8', '5', '4', '5', '6', '8', '5'],
+    tempoMs: 400,
+    notes: [
+      '6:2', '8:1', '5:2', '4:0.5', '5:0.5',
+      '6:2', '8:1', '5:2.5', '-:0.5',
+      '6:2', '8:1', '9:2', '8:1',
+      '7:2', '6:0.5', '5:0.5', '5:2.5',
+    ],
   },
   {
     id: 'eponas-song',
     title: "Epona's Song",
-    tempoMs: 420,
-    notes: ['8', '6', '5', '8', '6', '5', '8', '6', '5', '6', '5'],
+    tempoMs: 360,
+    notes: [
+      '8:0.75', '6:0.75', '5:2',
+      '8:0.75', '6:0.75', '5:2',
+      '8:0.75', '6:0.75', '5:1', '6:1', '5:2.5',
+    ],
   },
   {
     id: 'sarias-song',
     title: "Saria's Song",
-    tempoMs: 310,
-    notes: ['3', '5', '6', '3', '5', '6', '3', '5', '6', '9', '8', '6', '7', '6', '4', '2', '1', '2', '4', '2'],
+    tempoMs: 280,
+    notes: [
+      '3:0.5', '5:0.5', '6:1',
+      '3:0.5', '5:0.5', '6:1',
+      '3:0.5', '5:0.5', '6:0.5', '9:0.5', '8:1',
+      '6:0.5', '7:0.5', '6:0.5', '4:0.5', '2:1.5',
+      '1:0.5', '2:0.5', '4:0.5', '2:2',
+    ],
   },
   {
     id: 'suns-song',
     title: "Sun's Song",
-    tempoMs: 360,
-    notes: ['5', '3', '8', '5', '3', '8', '5', '3', '8', '5', '3', '8'],
+    tempoMs: 300,
+    notes: [
+      '5:0.5', '3:0.5', '8:1.5', '-:0.5',
+      '5:0.5', '3:0.5', '8:1.5', '-:0.5',
+      '5:0.5', '3:0.5', '8:1.5',
+    ],
   },
   {
     id: 'song-of-time',
     title: 'Song of Time',
-    tempoMs: 440,
-    notes: ['5', '1', '3', '5', '1', '3', '5', '7', '6', '4', '3', '4', '5', '1', '7', '2', '1'],
+    tempoMs: 380,
+    notes: [
+      '5:1', '1:2', '3:1',
+      '5:1', '1:2', '3:1',
+      '5:0.5', '7:0.5', '6:1', '4:1', '3:0.5', '4:0.5', '5:1',
+      '1:1', '7:0.5', '2:0.5', '1:2',
+    ],
   },
   {
     id: 'song-of-storms',
     title: 'Song of Storms',
-    tempoMs: 330,
-    notes: ['1', '3', '8', '1', '3', '8', '9', '7', '9', '7', '8', '5', '2', '2', '3', '4', '5', '2'],
+    tempoMs: 280,
+    notes: [
+      '1:0.5', '3:0.5', '8:2',
+      '1:0.5', '3:0.5', '8:2',
+      '9:1.5', '7:0.5', '9:0.5', '7:0.5', '8:0.5', '5:0.5', '2:1.5',
+      '2:0.5', '1:0.5', '3:0.5', '4:0.5', '5:2',
+    ],
   },
   {
     id: 'scarecrows-song',
     title: "Scarecrow's Song",
-    tempoMs: 360,
-    notes: ['1', '5', '1', '5', '6', '5', '3', '1'],
+    tempoMs: 320,
+    notes: ['1:1', '5:1', '1:1', '5:1', '6:1', '5:1', '3:1', '1:2'],
   },
   {
     id: 'minuet-of-forest',
     title: 'Minuet of Forest',
-    tempoMs: 420,
-    notes: ['1', '8', '6', '5', '6', '5'],
+    tempoMs: 340,
+    notes: ['1:0.75', '8:0.75', '6:1', '5:1', '6:1', '5:2'],
   },
   {
     id: 'bolero-of-fire',
     title: 'Bolero of Fire',
-    tempoMs: 380,
-    notes: ['3', '1', '3', '1', '5', '3', '5', '3'],
+    tempoMs: 320,
+    notes: ['3:0.75', '1:0.75', '3:0.75', '1:0.75', '5:0.75', '3:0.75', '5:0.75', '3:2'],
   },
   {
     id: 'serenade-of-water',
     title: 'Serenade of Water',
-    tempoMs: 460,
-    notes: ['1', '3', '5', '5', '6'],
+    tempoMs: 380,
+    notes: ['1:1', '3:1', '5:1', '5:1', '6:2.5'],
   },
   {
     id: 'requiem-of-spirit',
     title: 'Requiem of Spirit',
-    tempoMs: 460,
-    notes: ['1', '3', '1', '5', '3', '1'],
+    tempoMs: 400,
+    notes: ['1:1.5', '3:0.75', '1:0.75', '5:1', '3:1', '1:2.5'],
   },
   {
     id: 'nocturne-of-shadow',
     title: 'Nocturne of Shadow',
-    tempoMs: 420,
-    notes: ['6', '5', '5', '1', '6', '5', '3'],
+    tempoMs: 360,
+    notes: ['6:1.5', '5:1.5', '5:0.75', '1:0.75', '6:0.75', '5:0.75', '3:2'],
   },
   {
     id: 'prelude-of-light',
     title: 'Prelude of Light',
-    tempoMs: 420,
-    notes: ['8', '5', '8', '5', '6', '8'],
+    tempoMs: 350,
+    notes: ['8:1', '5:1.5', '8:0.75', '5:0.75', '6:1', '8:2.5'],
   },
 ];
 
@@ -98,88 +127,217 @@ const SECRET_SONGS = [
   {
     id: 'rick-roll',
     title: 'Never Gonna Give You Up',
-    tempoMs: 240,
+    tempoMs: 300,
     notes: [
-      '5', '6', '7', '5', '9', '9', '8',
-      '5', '6', '7', '5', '8', '8', '7', '6', '5',
-      '5', '6', '7', '5', '7', '8', '6', '5', '4', '4', '8', '7',
-      '5', '6', '7', '5', '9', '9', '8',
-      '5', '6', '7', '5', '9', '7', '8', '7',
-      '5', '6', '7', '5', '7', '8', '6', '5', '4', '4', '8', '7',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'C5:0.75', 'C5:0.75', 'Bb4:0.75', '5:0.5', '4:1',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'Bb4:1', 'C5:0.5', '5:0.75', '4:0.5', '4:1', 'D5:0.75', 'C5:1.5',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'F5:1', '5:0.5', 'Bb4:0.75', '5:0.5', '4:1',
+      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'Bb4:1', 'C5:0.5', '5:0.75', '4:0.5', '4:1', 'D5:0.75', 'C5:2',
     ],
   },
   {
     id: 'say-my-name-beetlejuice',
     title: 'Say My Name (Beetlejuice)',
-    tempoMs: 260,
+    tempoMs: 300,
     notes: [
-      '1', '3', '4', '5', '4', '3', '1',
-      '5', '7', '8', '5', '7', '8',
-      '8', '7', '5', '4', '3', '4', '5', '8',
-      '8', '9', '8', '7', '5', '4', '5',
-      '8', '7', '5', '9', '8', '7', '5', '9',
+      '1:0.5', '3:0.5', '4:0.5', '5:0.5', '4:0.5', '3:0.5', '1:1',
+      '5:0.5', '7:0.5', '8:1', '5:0.5', '7:0.5', '8:1',
+      '8:0.5', '7:0.5', '5:0.5', '4:0.5', '3:0.5', '4:0.5', '5:0.5', '8:1',
+      '8:0.5', '9:0.5', '8:0.5', '7:0.5', '5:0.5', '4:0.5', '5:1',
+      '8:0.5', '7:0.5', '5:0.5', '9:1', '8:0.5', '7:0.5', '5:0.5', '9:1.5',
     ],
   },
   {
     id: 'thick-of-it-ksi',
     title: 'Thick of It (KSI)',
-    tempoMs: 250,
+    tempoMs: 280,
     notes: [
-      '5', '5', '5', '7', '6', '5', '4', '5', '7', '6', '5',
-      '5', '5', '5', '7', '6', '5', '4', '5', '7', '6', '5',
-      '5', '5', '7', '8', '9', '8', '7', '5', '4', '5', '4', '3', '1',
-      '5', '5', '7', '8', '9', '8', '7', '5', '4', '5', '7', '5',
+      '5:0.5', '5:0.5', '5:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:0.5', '7:0.5', '6:0.5', '5:1',
+      '5:0.5', '5:0.5', '5:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:0.5', '7:0.5', '6:0.5', '5:1',
+      '5:0.5', '5:0.5', '7:0.5', '8:0.5', '9:0.5', '8:0.5', '7:0.5', '5:0.5', '4:0.5', '5:0.5', '4:0.5', '3:0.5', '1:1.5',
+      '5:0.5', '5:0.5', '7:0.5', '8:0.5', '9:0.5', '8:0.5', '7:0.5', '5:0.5', '4:0.5', '5:0.5', '7:0.5', '5:1.5',
     ],
   },
   {
     id: 'erika',
     title: 'Erika',
-    tempoMs: 320,
+    tempoMs: 340,
     notes: [
-      '2', '3', '4', '4', '4', '7', '7', '9', '9', '8', '7', '6',
-      '5', '6', '7', '8', '9', '7',
-      '2', '3', '4', '4', '4', '7', '7', '9', '9', '8', '7', '6',
-      '5', '6', '7', '8', '9', '7',
+      '2:0.5', '3:0.5', '4:1', '4:0.5', '4:0.5', '7:1', '7:1', '9:1', '9:1', '8:0.75', '7:0.5', '6:1',
+      '5:0.5', '6:0.5', '7:0.5', '8:0.5', '9:1', '7:1.5', '-:0.5',
+      '2:0.5', '3:0.5', '4:1', '4:0.5', '4:0.5', '7:1', '7:1', '9:1', '9:1', '8:0.75', '7:0.5', '6:1',
+      '5:0.5', '6:0.5', '7:0.5', '8:0.5', '9:1', '7:2',
     ],
   },
   {
     id: 'ex-wives-six',
     title: 'Ex-Wives (Six)',
-    tempoMs: 250,
+    tempoMs: 320,
     notes: [
-      '5', '5', '4', '2', '5', '5', '5', '4', '2', '5', '4',
-      '5', '5', '4', '2', '5', '5', '5', '4', '2', '7', '6',
-      '2', '5', '5', '7', '6', '5', '2', '5', '5', '7', '6', '5',
-      '5', '7', '8', '9', '8', '7', '6', '5', '4',
-      '5', '7', '8', '9', '8', '7', '6', '5',
-      '2', '4', '5', '7', '6', '5',
+      '5:0.5', '5:0.5', '4:0.5', '2:0.5', '5:1', '-:0.25', '5:0.5', '5:0.5', '4:0.5', '2:0.5', '5:0.5', '4:1',
+      '5:0.5', '5:0.5', '4:0.5', '2:0.5', '5:1', '-:0.25', '5:0.5', '5:0.5', '4:0.5', '2:0.5', '7:0.5', '6:1',
+      '2:0.5', '5:1', '5:0.5', '7:0.5', '6:0.5', '5:1', '-:0.25',
+      '2:0.5', '5:1', '5:0.5', '7:0.5', '6:0.5', '5:1.5', '-:0.5',
+      '5:0.5', '7:0.5', '8:0.5', '9:0.5', '8:0.5', '7:0.5', '6:0.5', '5:0.5', '4:1',
+      '5:0.5', '7:0.5', '8:0.5', '9:0.5', '8:0.5', '7:0.5', '6:0.5', '5:1.5',
+      '2:0.5', '4:0.5', '5:0.5', '7:0.5', '6:0.5', '5:2',
     ],
   },
   {
     id: 'my-shot-hamilton',
     title: 'My Shot (Hamilton)',
-    tempoMs: 240,
+    tempoMs: 300,
     notes: [
-      '2', '5', '5', '7', '6', '5', '4', '5',
-      '2', '5', '5', '7', '6', '5', '4', '5',
-      '9', '8', '7', '6', '5', '4', '5',
-      '7', '6', '5', '4', '2', '1',
-      '2', '5', '5', '7', '6', '5', '4', '5',
-      '5', '7', '9',
-      '9', '8', '7', '6', '5', '4', '5', '7', '9',
-      '9', '8', '7', '6', '5', '4', '5', '7', '9',
+      '2:0.5', '5:0.5', '5:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:1.5', '-:0.5',
+      '2:0.5', '5:0.5', '5:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:1.5', '-:0.5',
+      '9:0.5', '8:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:1',
+      '7:0.5', '6:0.5', '5:0.5', '4:0.5', '2:0.5', '1:1',
+      '2:0.5', '5:0.5', '5:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:1.5', '-:0.5',
+      '5:0.5', '7:0.5', '9:1.5', '-:0.5',
+      '9:0.5', '8:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:0.5', '7:0.5', '9:1.5', '-:0.5',
+      '9:0.5', '8:0.5', '7:0.5', '6:0.5', '5:0.5', '4:0.5', '5:0.5', '7:0.5', '9:2',
     ],
   },
 ];
 
+// Note / Rhythm Helpers
+const SEMITONES = {
+  C: 0, 'C#': 1, Db: 1,
+  D: 2, 'D#': 3, Eb: 3,
+  E: 4, F: 5, 'F#': 6, Gb: 6,
+  G: 7, 'G#': 8, Ab: 8,
+  A: 9, 'A#': 10, Bb: 10,
+  B: 11,
+};
+
+function noteNameToFreq(name) {
+  const m = /^([A-G](?:#|b)?)(\d)$/.exec(name);
+  if (!m) return null;
+  const semi = SEMITONES[m[1]];
+  if (semi === undefined) return null;
+  const octave = parseInt(m[2], 10);
+  const midi = (octave + 1) * 12 + semi;
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function resolvePlayableNote(token) {
+  // Exact hole key ('1'-'9')
+  const direct = NOTES.find((n) => n.key === token);
+  if (direct) return { ...direct, voiceId: token, holeKey: token };
+
+  // Half-hole sharp ('1#'-'9#')
+  if (/^[1-9]#$/.test(token)) {
+    const base = NOTES.find((n) => n.key === token[0]);
+    if (base) {
+      return {
+        key: token,
+        holeKey: base.key,
+        voiceId: token,
+        note: `${base.note[0]}♯${base.note.slice(1)}`,
+        solfege: `${base.solfege}♯`,
+        freq: base.freq * Math.pow(2, 1 / 12),
+      };
+    }
+  }
+
+  // Chromatic note name ('Bb4', 'F#4', 'F5', etc.)
+  const freq = noteNameToFreq(token);
+  if (freq) {
+    let closest = NOTES[0];
+    let minDiff = Infinity;
+    for (const n of NOTES) {
+      const diff = Math.abs(Math.log2(freq / n.freq));
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = n;
+      }
+    }
+    return {
+      key: token,
+      holeKey: closest.key,
+      voiceId: token,
+      note: token.replace('#', '♯').replace('b', '♭'),
+      solfege: closest.solfege,
+      freq,
+    };
+  }
+
+  return null;
+}
+
+function parseSongStep(entry) {
+  const [rawToken, rawBeats] = String(entry).split(':');
+  const beats = rawBeats ? Math.max(0.15, parseFloat(rawBeats)) : 1;
+  if (rawToken === '-' || rawToken === 'R') {
+    return { rest: true, token: '-', beats, label: '—' };
+  }
+  const label = rawToken.replace('#', '♯').replace('b', '♭');
+  return { rest: false, token: rawToken, beats, label };
+}
+
 // Web Audio Ocarina Synthesizer
 let audioCtx = null;
+let masterBus = null;
+let reverbNode = null;
+let noiseBuffer = null;
 const activeVoices = new Map();
+
+function getNoiseBuffer(ctx) {
+  if (noiseBuffer) return noiseBuffer;
+  const length = ctx.sampleRate * 2;
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  noiseBuffer = buffer;
+  return noiseBuffer;
+}
+
+function getReverbNode(ctx) {
+  if (reverbNode) return reverbNode;
+  const duration = 1.35;
+  const length = Math.floor(ctx.sampleRate * duration);
+  const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = impulse.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < length; i++) {
+      const t = i / length;
+      const decay = Math.pow(1 - t, 2.8);
+      const white = (Math.random() * 2 - 1) * decay;
+      // Gentle low-pass damping for warm ceramic hall tail
+      lp = lp * 0.72 + white * 0.28;
+      data[i] = lp;
+    }
+  }
+  reverbNode = ctx.createConvolver();
+  reverbNode.buffer = impulse;
+  return reverbNode;
+}
 
 function getAudioContext() {
   if (!audioCtx) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioCtx();
+
+    const compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+    compressor.ratio.setValueAtTime(3.5, audioCtx.currentTime);
+    compressor.connect(audioCtx.destination);
+
+    const dryGain = audioCtx.createGain();
+    dryGain.gain.setValueAtTime(0.82, audioCtx.currentTime);
+    dryGain.connect(compressor);
+
+    const wetGain = audioCtx.createGain();
+    wetGain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+    getReverbNode(audioCtx).connect(wetGain);
+    wetGain.connect(compressor);
+
+    masterBus = { dry: dryGain, wet: getReverbNode(audioCtx) };
   }
   if (audioCtx.state === 'suspended') {
     audioCtx.resume();
@@ -187,66 +345,105 @@ function getAudioContext() {
   return audioCtx;
 }
 
-function startNote(key) {
-  const noteObj = NOTES.find((n) => n.key === key);
+function startNote(token) {
+  const noteObj = resolvePlayableNote(token);
   if (!noteObj) return;
 
-  // Stop existing voice for this key if re-triggered
-  if (activeVoices.has(key)) {
-    stopNote(key, true);
+  // Stop existing voice for this token if re-triggered
+  if (activeVoices.has(noteObj.voiceId)) {
+    stopNote(noteObj.voiceId, true);
   }
 
   const ctx = getAudioContext();
   const now = ctx.currentTime;
 
-  // Main sine oscillator (pure ocarina fundamental)
+  // Main sine oscillator with subtle breath-attack pitch scoop
   const osc1 = ctx.createOscillator();
   osc1.type = 'sine';
-  osc1.frequency.setValueAtTime(noteObj.freq, now);
+  osc1.frequency.setValueAtTime(noteObj.freq * 0.985, now);
+  osc1.frequency.exponentialRampToValueAtTime(noteObj.freq, now + 0.045);
 
-  // Subtle 2nd harmonic for ceramic warmth
+  // Soft 2nd harmonic (triangle) for ceramic body warmth
   const osc2 = ctx.createOscillator();
   osc2.type = 'triangle';
-  osc2.frequency.setValueAtTime(noteObj.freq * 2, now);
+  osc2.frequency.setValueAtTime(noteObj.freq * 2 * 0.985, now);
+  osc2.frequency.exponentialRampToValueAtTime(noteObj.freq * 2, now + 0.045);
 
   const osc2Gain = ctx.createGain();
-  osc2Gain.gain.setValueAtTime(0.06, now);
+  osc2Gain.gain.setValueAtTime(0.055, now);
 
-  // Gentle vibrato LFO
+  // Delayed vibrato LFO (starts straight, blooms naturally)
   const lfo = ctx.createOscillator();
   lfo.type = 'sine';
-  lfo.frequency.setValueAtTime(5.2, now);
+  lfo.frequency.setValueAtTime(5.3, now);
   const lfoGain = ctx.createGain();
-  lfoGain.gain.setValueAtTime(2.5, now);
+  lfoGain.gain.setValueAtTime(0, now);
+  lfoGain.gain.setValueAtTime(0, now + 0.14);
+  lfoGain.gain.linearRampToValueAtTime(3.2, now + 0.36);
   lfo.connect(lfoGain);
   lfoGain.connect(osc1.frequency);
 
-  // Envelope gain
-  const masterGain = ctx.createGain();
-  masterGain.gain.setValueAtTime(0.001, now);
-  masterGain.gain.exponentialRampToValueAtTime(0.32, now + 0.045);
+  // Breath noise ("chiff" on attack + subtle continuous air stream)
+  const noiseSrc = ctx.createBufferSource();
+  noiseSrc.buffer = getNoiseBuffer(ctx);
+  noiseSrc.loop = true;
 
-  osc1.connect(masterGain);
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'bandpass';
+  noiseFilter.frequency.setValueAtTime(Math.min(noteObj.freq * 2.1, 2400), now);
+  noiseFilter.Q.setValueAtTime(2.2, now);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.001, now);
+  noiseGain.gain.linearRampToValueAtTime(0.065, now + 0.015);
+  noiseGain.gain.exponentialRampToValueAtTime(0.014, now + 0.09);
+
+  // Warm ceramic low-pass filter
+  const toneFilter = ctx.createBiquadFilter();
+  toneFilter.type = 'lowpass';
+  toneFilter.frequency.setValueAtTime(Math.min(noteObj.freq * 4.5, 4200), now);
+  toneFilter.Q.setValueAtTime(0.7, now);
+
+  // Envelope gain
+  const voiceGain = ctx.createGain();
+  voiceGain.gain.setValueAtTime(0.001, now);
+  voiceGain.gain.exponentialRampToValueAtTime(0.32, now + 0.045);
+
+  osc1.connect(toneFilter);
   osc2.connect(osc2Gain);
-  osc2Gain.connect(masterGain);
-  masterGain.connect(ctx.destination);
+  osc2Gain.connect(toneFilter);
+  noiseSrc.connect(noiseFilter);
+  noiseFilter.connect(noiseGain);
+  noiseGain.connect(voiceGain);
+  toneFilter.connect(voiceGain);
+
+  voiceGain.connect(masterBus.dry);
+  voiceGain.connect(masterBus.wet);
 
   osc1.start(now);
   osc2.start(now);
   lfo.start(now);
+  noiseSrc.start(now);
 
-  activeVoices.set(key, { osc1, osc2, lfo, masterGain });
+  activeVoices.set(noteObj.voiceId, {
+    osc1,
+    osc2,
+    lfo,
+    noiseSrc,
+    masterGain: voiceGain,
+    holeKey: noteObj.holeKey,
+  });
   updateUIForNote(noteObj);
-  advanceSongIfMatch(key);
+  advanceSongIfMatch(noteObj.voiceId);
 }
 
-function stopNote(key, immediate = false) {
-  const voice = activeVoices.get(key);
+function stopNote(token, immediate = false) {
+  const voice = activeVoices.get(token);
   if (!voice) return;
 
   const ctx = getAudioContext();
   const now = ctx.currentTime;
-  const release = immediate ? 0.02 : 0.65;
+  const release = immediate ? 0.02 : 0.42;
 
   voice.masterGain.gain.cancelScheduledValues(now);
   voice.masterGain.gain.setValueAtTime(Math.max(voice.masterGain.gain.value, 0.001), now);
@@ -256,11 +453,16 @@ function stopNote(key, immediate = false) {
   voice.osc1.stop(stopAt);
   voice.osc2.stop(stopAt);
   voice.lfo.stop(stopAt);
+  voice.noiseSrc.stop(stopAt);
 
-  activeVoices.delete(key);
+  activeVoices.delete(token);
 
-  const btn = document.querySelector(`.hole-btn[data-key="${key}"]`);
-  if (btn) btn.classList.remove('active');
+  // Only clear active highlight if no other voice is using this hole
+  const stillUsingHole = Array.from(activeVoices.values()).some((v) => v.holeKey === voice.holeKey);
+  if (!stillUsingHole) {
+    const btn = document.querySelector(`.hole-btn[data-key="${voice.holeKey}"]`);
+    if (btn) btn.classList.remove('active');
+  }
 }
 
 function stopAllNotes() {
@@ -312,8 +514,13 @@ NOTES.forEach((n) => {
 
 function updateUIForNote(noteObj) {
   activeNoteEl.textContent = noteObj.note;
-  activeSolfegeEl.textContent = `Key ${noteObj.key} • ${noteObj.solfege}`;
-  const btn = document.querySelector(`.hole-btn[data-key="${noteObj.key}"]`);
+  const keyLabel = noteObj.key.endsWith('#')
+    ? `Shift+${noteObj.holeKey}`
+    : /^[1-9]$/.test(noteObj.key)
+      ? `Key ${noteObj.key}`
+      : `Hole ${noteObj.holeKey}`;
+  activeSolfegeEl.textContent = `${keyLabel} • ${noteObj.solfege}`;
+  const btn = document.querySelector(`.hole-btn[data-key="${noteObj.holeKey}"]`);
   if (btn) btn.classList.add('active');
 }
 
@@ -321,6 +528,7 @@ function updateUIForNote(noteObj) {
 let currentSong = SONGS[0];
 let songIndex = 0;
 let demoTimer = null;
+const demoNoteTimers = new Set();
 
 const SONG_ICONS = {
   // 1. Zelda's Lullaby — Triforce
@@ -529,29 +737,45 @@ function renderSongNotes() {
   songTitleEl.textContent = currentSong.title;
   songNotesEl.innerHTML = '';
 
-  currentSong.notes.forEach((k, idx) => {
+  currentSong.notes.forEach((entry, idx) => {
+    const step = parseSongStep(entry);
     const chip = document.createElement('span');
     chip.className = 'song-chip';
+    if (step.rest) chip.classList.add('rest');
     if (idx < songIndex) chip.classList.add('done');
     if (idx === songIndex) chip.classList.add('current');
-    chip.textContent = k;
+    chip.textContent = step.label;
     songNotesEl.appendChild(chip);
   });
 
   // Highlight next guided hole on the ocarina
   document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
   if (songIndex < currentSong.notes.length) {
-    const nextKey = currentSong.notes[songIndex];
-    const nextBtn = document.querySelector(`.hole-btn[data-key="${nextKey}"]`);
-    if (nextBtn) nextBtn.classList.add('guided');
+    const step = parseSongStep(currentSong.notes[songIndex]);
+    if (!step.rest) {
+      const resolved = resolvePlayableNote(step.token);
+      if (resolved) {
+        const nextBtn = document.querySelector(`.hole-btn[data-key="${resolved.holeKey}"]`);
+        if (nextBtn) nextBtn.classList.add('guided');
+      }
+    }
   }
 }
 
-function advanceSongIfMatch(key) {
+function advanceSongIfMatch(token) {
   if (demoTimer) return; // Don't double-advance during demo
-  if (songIndex < currentSong.notes.length && currentSong.notes[songIndex] === key) {
+  while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
     songIndex += 1;
-    renderSongNotes();
+  }
+  if (songIndex < currentSong.notes.length) {
+    const step = parseSongStep(currentSong.notes[songIndex]);
+    if (step.token === token) {
+      songIndex += 1;
+      while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
+        songIndex += 1;
+      }
+      renderSongNotes();
+    }
   }
 }
 
@@ -560,6 +784,10 @@ function stopDemo() {
     clearTimeout(demoTimer);
     demoTimer = null;
   }
+  for (const t of demoNoteTimers) {
+    clearTimeout(t);
+  }
+  demoNoteTimers.clear();
   playDemoBtn.textContent = '▶ Auto-Play';
 }
 
@@ -568,12 +796,24 @@ function runDemoStep() {
     stopDemo();
     return;
   }
-  const key = currentSong.notes[songIndex];
-  startNote(key);
-  setTimeout(() => stopNote(key), currentSong.tempoMs * 0.72);
+  const step = parseSongStep(currentSong.notes[songIndex]);
+  // Subtle human timing feel (±6ms) and legato phrasing for longer notes
+  const jitter = (Math.random() - 0.5) * 12;
+  const stepMs = Math.max(70, currentSong.tempoMs * step.beats + jitter);
+
+  if (!step.rest) {
+    startNote(step.token);
+    const duty = step.beats >= 1.5 ? 0.88 : step.beats >= 1 ? 0.8 : 0.74;
+    const stopId = setTimeout(() => {
+      demoNoteTimers.delete(stopId);
+      stopNote(step.token);
+    }, stepMs * duty);
+    demoNoteTimers.add(stopId);
+  }
+
   songIndex += 1;
   renderSongNotes();
-  demoTimer = setTimeout(runDemoStep, currentSong.tempoMs);
+  demoTimer = setTimeout(runDemoStep, stepMs);
 }
 
 playDemoBtn.addEventListener('click', () => {
@@ -597,23 +837,26 @@ restartSongBtn.addEventListener('click', () => {
   renderSongNotes();
 });
 
-// Keyboard Controls (1-9 to play, 0 to reset, "secrets" to unlock extra songbook)
-const heldKeys = new Set();
+// Keyboard Controls (1-9 to play, Shift+1-9 for sharps, 0 to reset, "secrets" to unlock extra songbook)
+const heldKeyVoices = new Map();
 let secretBuffer = '';
 const SECRET_CODE = 'secrets';
 
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
-  if (e.key === '0') {
+  if (e.code === 'Digit0' || e.key === '0') {
     stopDemo();
     stopAllNotes();
     songIndex = 0;
     renderSongNotes();
     return;
   }
-  if (e.key >= '1' && e.key <= '9') {
-    heldKeys.add(e.key);
-    startNote(e.key);
+  const digitMatch = /^Digit([1-9])$/.exec(e.code);
+  if (digitMatch) {
+    const baseKey = digitMatch[1];
+    const token = e.shiftKey ? `${baseKey}#` : baseKey;
+    heldKeyVoices.set(baseKey, token);
+    startNote(token);
     return;
   }
   if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -626,9 +869,12 @@ window.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('keyup', (e) => {
-  if (e.key >= '1' && e.key <= '9') {
-    heldKeys.delete(e.key);
-    stopNote(e.key);
+  const digitMatch = /^Digit([1-9])$/.exec(e.code);
+  if (digitMatch) {
+    const baseKey = digitMatch[1];
+    const token = heldKeyVoices.get(baseKey) || baseKey;
+    heldKeyVoices.delete(baseKey);
+    stopNote(token);
   }
 });
 

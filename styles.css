@@ -350,8 +350,9 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  min-width: 32px;
   height: 32px;
+  padding: 0 7px;
   border-radius: 8px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 700;
@@ -360,6 +361,11 @@ kbd {
   border: 1px solid var(--border);
   color: var(--muted);
   transition: all 0.12s ease;
+}
+
+.song-chip.rest {
+  opacity: 0.45;
+  border-style: dashed;
 }
 
 .song-chip.done {
