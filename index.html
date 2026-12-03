@@ -22,9 +22,6 @@
           <p class="subtitle">Play with your number keys <kbd>1</kbd>–<kbd>9</kbd> or click the buttons</p>
         </div>
       </div>
-      <div class="controls-bar">
-        <button id="extra-songbook-btn" class="btn btn-secondary" aria-expanded="false">Extra Songbook</button>
-      </div>
     </header>
 
     <main class="main-stage">
@@ -68,11 +65,10 @@
       </section>
     </main>
 
-    <!-- Extra Songbook (toggled from top bar) -->
-    <section id="secret-songbook" class="secret-songbook-card" aria-label="Extra Songbook" hidden>
+    <!-- Extra Songbook -->
+    <section id="secret-songbook" class="secret-songbook-card" aria-label="Extra Songbook">
       <div class="secret-header">
         <h2>Extra Songbook</h2>
-        <button id="close-secret-btn" class="btn btn-secondary" aria-label="Close Extra Songbook">✕</button>
       </div>
       <div id="secret-songs-list" class="secret-songs-list">
         <!-- Populated by app.js -->
