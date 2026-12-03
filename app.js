@@ -596,6 +596,30 @@ const secretSongbookEl = document.getElementById('secret-songbook');
 const secretSongsListEl = document.getElementById('secret-songs-list');
 
 // Build Ocarina Holes
+const heldPointerVoices = new Map();
+
+function handleManualPlay(token) {
+  if (isFreePlay) {
+    startNote(token);
+    return token;
+  }
+  if (demoTimer) return null;
+
+  while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
+    songIndex += 1;
+  }
+  if (songIndex >= currentSong.notes.length) return null;
+
+  const expected = parseSongStep(currentSong.notes[songIndex]);
+  const expectedResolved = resolvePlayableNote(expected.token);
+  const inputResolved = resolvePlayableNote(token);
+  if (expectedResolved && inputResolved && inputResolved.holeKey === expectedResolved.holeKey) {
+    startNote(expected.token);
+    return expected.token;
+  }
+  return null;
+}
+
 NOTES.forEach((n) => {
   const btn = document.createElement('button');
   btn.className = 'hole-btn';
@@ -611,11 +635,19 @@ NOTES.forEach((n) => {
 
   btn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    startNote(n.key);
+    const played = handleManualPlay(n.key);
+    if (played) heldPointerVoices.set(n.key, played);
   });
-  btn.addEventListener('pointerup', () => stopNote(n.key));
-  btn.addEventListener('pointerleave', () => stopNote(n.key));
-  btn.addEventListener('pointercancel', () => stopNote(n.key));
+  const releasePointer = () => {
+    const played = heldPointerVoices.get(n.key);
+    if (played) {
+      heldPointerVoices.delete(n.key);
+      stopNote(played);
+    }
+  };
+  btn.addEventListener('pointerup', releasePointer);
+  btn.addEventListener('pointerleave', releasePointer);
+  btn.addEventListener('pointercancel', releasePointer);
 
   holesGrid.appendChild(btn);
 });
@@ -969,8 +1001,8 @@ window.addEventListener('keydown', (e) => {
   if (digitMatch) {
     const baseKey = digitMatch[1];
     const token = e.shiftKey ? `${baseKey}#` : baseKey;
-    heldKeyVoices.set(baseKey, token);
-    startNote(token);
+    const played = handleManualPlay(token);
+    if (played) heldKeyVoices.set(baseKey, played);
     return;
   }
   if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -986,9 +1018,11 @@ window.addEventListener('keyup', (e) => {
   const digitMatch = /^Digit([1-9])$/.exec(e.code);
   if (digitMatch) {
     const baseKey = digitMatch[1];
-    const token = heldKeyVoices.get(baseKey) || baseKey;
-    heldKeyVoices.delete(baseKey);
-    stopNote(token);
+    const token = heldKeyVoices.get(baseKey);
+    if (token) {
+      heldKeyVoices.delete(baseKey);
+      stopNote(token);
+    }
   }
 });
 
