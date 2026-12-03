@@ -255,6 +255,7 @@ const restartSongBtn = document.getElementById('restart-song-btn');
 const secretSongbookEl = document.getElementById('secret-songbook');
 const secretSongsListEl = document.getElementById('secret-songs-list');
 const closeSecretBtn = document.getElementById('close-secret-btn');
+const extraSongbookBtn = document.getElementById('extra-songbook-btn');
 
 // Build Ocarina Holes
 NOTES.forEach((n) => {
@@ -476,13 +477,25 @@ function playSecretJingle() {
 function openSecretSongbook() {
   renderSecretSongs();
   secretSongbookEl.hidden = false;
+  extraSongbookBtn.setAttribute('aria-expanded', 'true');
   playSecretJingle();
   secretSongbookEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-closeSecretBtn.addEventListener('click', () => {
+function closeSecretSongbook() {
   secretSongbookEl.hidden = true;
+  extraSongbookBtn.setAttribute('aria-expanded', 'false');
+}
+
+extraSongbookBtn.addEventListener('click', () => {
+  if (secretSongbookEl.hidden) {
+    openSecretSongbook();
+  } else {
+    closeSecretSongbook();
+  }
 });
+
+closeSecretBtn.addEventListener('click', closeSecretSongbook);
 
 function renderSongNotes() {
   songTitleEl.textContent = currentSong.title;
