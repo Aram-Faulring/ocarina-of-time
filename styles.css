@@ -261,6 +261,10 @@ kbd {
   gap: 16px;
 }
 
+.songbook-card[hidden] {
+  display: none;
+}
+
 .songbook-header {
   display: flex;
   flex-direction: column;
