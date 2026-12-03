@@ -580,6 +580,10 @@ function stopAllNotes() {
 }
 
 // UI Elements
+const mainStageEl = document.querySelector('.main-stage');
+const songbookCardEl = document.querySelector('.songbook-card');
+const freePlayBtn = document.getElementById('free-play-btn');
+const songbookModeBtn = document.getElementById('songbook-mode-btn');
 const holesGrid = document.getElementById('holes-grid');
 const activeNoteEl = document.getElementById('active-note');
 const activeSolfegeEl = document.getElementById('active-solfege');
@@ -629,10 +633,31 @@ function updateUIForNote(noteObj) {
 }
 
 // Songbook State
+let isFreePlay = false;
 let currentSong = SONGS[0];
 let songIndex = 0;
 let demoTimer = null;
 const demoNoteTimers = new Set();
+
+function setMode(freePlay) {
+  isFreePlay = freePlay;
+  freePlayBtn.setAttribute('aria-pressed', String(freePlay));
+  songbookModeBtn.setAttribute('aria-pressed', String(!freePlay));
+  mainStageEl.classList.toggle('free-play', freePlay);
+  songbookCardEl.hidden = freePlay;
+  secretSongbookEl.hidden = freePlay;
+
+  if (freePlay) {
+    stopDemo();
+    stopAllNotes();
+    document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
+  } else {
+    renderSongNotes();
+  }
+}
+
+freePlayBtn.addEventListener('click', () => setMode(true));
+songbookModeBtn.addEventListener('click', () => setMode(false));
 
 const SONG_ICONS = {
   // 1. Zelda's Lullaby — Triforce
@@ -771,6 +796,7 @@ function renderSongTabs() {
 }
 
 function selectSong(songId) {
+  if (isFreePlay) setMode(false);
   stopDemo();
   currentSong =
     SONGS.find((s) => s.id === songId) ||
@@ -838,7 +864,7 @@ function renderSongNotes() {
 
   // Highlight next guided hole on the ocarina
   document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
-  if (songIndex < currentSong.notes.length) {
+  if (!isFreePlay && songIndex < currentSong.notes.length) {
     const step = parseSongStep(currentSong.notes[songIndex]);
     if (!step.rest) {
       const resolved = resolvePlayableNote(step.token);
@@ -851,7 +877,7 @@ function renderSongNotes() {
 }
 
 function advanceSongIfMatch(token) {
-  if (demoTimer) return; // Don't double-advance during demo
+  if (isFreePlay || demoTimer) return; // Only advance in Songbook manual play
   while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
     songIndex += 1;
   }

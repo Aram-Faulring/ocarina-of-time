@@ -138,6 +138,11 @@ kbd {
   align-items: stretch;
 }
 
+.main-stage.free-play {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+
 @media (max-width: 900px) {
   .main-stage {
     grid-template-columns: 1fr;
@@ -187,6 +192,8 @@ kbd {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   width: 9%;
   aspect-ratio: 1 / 1;
   appearance: none;
@@ -504,4 +511,71 @@ kbd {
   color: var(--muted);
   font-size: 0.9rem;
   padding: 6px 0;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 14px 12px 32px;
+    gap: 14px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .controls-bar {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .controls-bar .btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .ocarina-card,
+  .songbook-card,
+  .secret-songbook-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .hole-btn {
+    width: 11.5%;
+  }
+
+  .hole-solfege {
+    display: none;
+  }
+
+  .song-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .song-actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .song-actions .btn {
+    flex: 1;
+  }
+
+  .secret-song-btn {
+    flex: 1 1 calc(50% - 10px);
+    text-align: center;
+    padding: 10px 12px;
+  }
 }
