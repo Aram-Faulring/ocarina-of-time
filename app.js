@@ -1,0 +1,596 @@
+// YouTube Ocarina — Play with number keys 1-9 (and 0 to reset)
+
+const NOTES = [
+  { key: '1', note: 'D4', solfege: 'Ré', freq: 293.66, x: 33, y: 50 },
+  { key: '2', note: 'E4', solfege: 'Mi', freq: 329.63, x: 48, y: 42 },
+  { key: '3', note: 'F4', solfege: 'Fá', freq: 349.23, x: 61, y: 44 },
+  { key: '4', note: 'G4', solfege: 'Sol', freq: 392.00, x: 74, y: 55 },
+  { key: '5', note: 'A4', solfege: 'Lá', freq: 440.00, x: 26, y: 65 },
+  { key: '6', note: 'B4', solfege: 'Si', freq: 493.88, x: 38, y: 73 },
+  { key: '7', note: 'C5', solfege: 'Dó', freq: 523.25, x: 52, y: 71 },
+  { key: '8', note: 'D5', solfege: 'Ré', freq: 587.33, x: 63, y: 61 },
+  { key: '9', note: 'E5', solfege: 'Mi', freq: 659.25, x: 46, y: 57 },
+];
+
+const SONGS = [
+  {
+    id: 'zeldas-lullaby',
+    title: "Zelda's Lullaby",
+    tempoMs: 480,
+    notes: ['6', '8', '5', '6', '8', '5', '6', '8', '5', '4', '5', '6', '8', '5'],
+  },
+  {
+    id: 'eponas-song',
+    title: "Epona's Song",
+    tempoMs: 420,
+    notes: ['8', '6', '5', '8', '6', '5', '8', '6', '5', '6', '5'],
+  },
+  {
+    id: 'sarias-song',
+    title: "Saria's Song",
+    tempoMs: 310,
+    notes: ['3', '5', '6', '3', '5', '6', '3', '5', '6', '9', '8', '6', '7', '6', '4', '2', '1', '2', '4', '2'],
+  },
+  {
+    id: 'suns-song',
+    title: "Sun's Song",
+    tempoMs: 360,
+    notes: ['5', '3', '8', '5', '3', '8', '5', '3', '8', '5', '3', '8'],
+  },
+  {
+    id: 'song-of-time',
+    title: 'Song of Time',
+    tempoMs: 440,
+    notes: ['5', '1', '3', '5', '1', '3', '5', '7', '6', '4', '3', '4', '5', '1', '7', '2', '1'],
+  },
+  {
+    id: 'song-of-storms',
+    title: 'Song of Storms',
+    tempoMs: 330,
+    notes: ['1', '3', '8', '1', '3', '8', '9', '7', '9', '7', '8', '5', '2', '2', '3', '4', '5', '2'],
+  },
+  {
+    id: 'scarecrows-song',
+    title: "Scarecrow's Song",
+    tempoMs: 360,
+    notes: ['1', '5', '1', '5', '6', '5', '3', '1'],
+  },
+  {
+    id: 'minuet-of-forest',
+    title: 'Minuet of Forest',
+    tempoMs: 420,
+    notes: ['1', '8', '6', '5', '6', '5'],
+  },
+  {
+    id: 'bolero-of-fire',
+    title: 'Bolero of Fire',
+    tempoMs: 380,
+    notes: ['3', '1', '3', '1', '5', '3', '5', '3'],
+  },
+  {
+    id: 'serenade-of-water',
+    title: 'Serenade of Water',
+    tempoMs: 460,
+    notes: ['1', '3', '5', '5', '6'],
+  },
+  {
+    id: 'requiem-of-spirit',
+    title: 'Requiem of Spirit',
+    tempoMs: 460,
+    notes: ['1', '3', '1', '5', '3', '1'],
+  },
+  {
+    id: 'nocturne-of-shadow',
+    title: 'Nocturne of Shadow',
+    tempoMs: 420,
+    notes: ['6', '5', '5', '1', '6', '5', '3'],
+  },
+  {
+    id: 'prelude-of-light',
+    title: 'Prelude of Light',
+    tempoMs: 420,
+    notes: ['8', '5', '8', '5', '6', '8'],
+  },
+];
+
+// Extra songs unlocked by typing "secrets"
+const SECRET_SONGS = [
+  {
+    id: 'rick-roll',
+    title: 'Never Gonna Give You Up',
+    tempoMs: 240,
+    notes: [
+      '5', '6', '7', '5', '9', '9', '8',
+      '5', '6', '7', '5', '8', '8', '7', '6', '5',
+      '5', '6', '7', '5', '7', '8', '6', '5', '4', '4', '8', '7',
+      '5', '6', '7', '5', '9', '9', '8',
+      '5', '6', '7', '5', '9', '7', '8', '7',
+      '5', '6', '7', '5', '7', '8', '6', '5', '4', '4', '8', '7',
+    ],
+  },
+  {
+    id: 'say-my-name-beetlejuice',
+    title: 'Say My Name (Beetlejuice)',
+    tempoMs: 260,
+    notes: [
+      '1', '3', '4', '5', '4', '3', '1',
+      '5', '7', '8', '5', '7', '8',
+      '8', '7', '5', '4', '3', '4', '5', '8',
+      '8', '9', '8', '7', '5', '4', '5',
+      '8', '7', '5', '9', '8', '7', '5', '9',
+    ],
+  },
+  {
+    id: 'thick-of-it-ksi',
+    title: 'Thick of It (KSI)',
+    tempoMs: 250,
+    notes: [
+      '5', '5', '5', '7', '6', '5', '4', '5', '7', '6', '5',
+      '5', '5', '5', '7', '6', '5', '4', '5', '7', '6', '5',
+      '5', '5', '7', '8', '9', '8', '7', '5', '4', '5', '4', '3', '1',
+      '5', '5', '7', '8', '9', '8', '7', '5', '4', '5', '7', '5',
+    ],
+  },
+  {
+    id: 'erika',
+    title: 'Erika',
+    tempoMs: 320,
+    notes: [
+      '2', '3', '4', '4', '4', '7', '7', '9', '9', '8', '7', '6',
+      '5', '6', '7', '8', '9', '7',
+      '2', '3', '4', '4', '4', '7', '7', '9', '9', '8', '7', '6',
+      '5', '6', '7', '8', '9', '7',
+    ],
+  },
+];
+
+// Web Audio Ocarina Synthesizer
+let audioCtx = null;
+const activeVoices = new Map();
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioCtx();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function startNote(key) {
+  const noteObj = NOTES.find((n) => n.key === key);
+  if (!noteObj) return;
+
+  // Stop existing voice for this key if re-triggered
+  if (activeVoices.has(key)) {
+    stopNote(key, true);
+  }
+
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+
+  // Main sine oscillator (pure ocarina fundamental)
+  const osc1 = ctx.createOscillator();
+  osc1.type = 'sine';
+  osc1.frequency.setValueAtTime(noteObj.freq, now);
+
+  // Subtle 2nd harmonic for ceramic warmth
+  const osc2 = ctx.createOscillator();
+  osc2.type = 'triangle';
+  osc2.frequency.setValueAtTime(noteObj.freq * 2, now);
+
+  const osc2Gain = ctx.createGain();
+  osc2Gain.gain.setValueAtTime(0.06, now);
+
+  // Gentle vibrato LFO
+  const lfo = ctx.createOscillator();
+  lfo.type = 'sine';
+  lfo.frequency.setValueAtTime(5.2, now);
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.setValueAtTime(2.5, now);
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc1.frequency);
+
+  // Envelope gain
+  const masterGain = ctx.createGain();
+  masterGain.gain.setValueAtTime(0.001, now);
+  masterGain.gain.exponentialRampToValueAtTime(0.32, now + 0.045);
+
+  osc1.connect(masterGain);
+  osc2.connect(osc2Gain);
+  osc2Gain.connect(masterGain);
+  masterGain.connect(ctx.destination);
+
+  osc1.start(now);
+  osc2.start(now);
+  lfo.start(now);
+
+  activeVoices.set(key, { osc1, osc2, lfo, masterGain });
+  updateUIForNote(noteObj);
+  advanceSongIfMatch(key);
+}
+
+function stopNote(key, immediate = false) {
+  const voice = activeVoices.get(key);
+  if (!voice) return;
+
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+  const release = immediate ? 0.02 : 0.65;
+
+  voice.masterGain.gain.cancelScheduledValues(now);
+  voice.masterGain.gain.setValueAtTime(Math.max(voice.masterGain.gain.value, 0.001), now);
+  voice.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + release);
+
+  const stopAt = now + release + 0.02;
+  voice.osc1.stop(stopAt);
+  voice.osc2.stop(stopAt);
+  voice.lfo.stop(stopAt);
+
+  activeVoices.delete(key);
+
+  const btn = document.querySelector(`.hole-btn[data-key="${key}"]`);
+  if (btn) btn.classList.remove('active');
+}
+
+function stopAllNotes() {
+  for (const key of Array.from(activeVoices.keys())) {
+    stopNote(key, true);
+  }
+  activeNoteEl.textContent = '—';
+  activeSolfegeEl.textContent = 'Press 1–9';
+}
+
+// UI Elements
+const holesGrid = document.getElementById('holes-grid');
+const activeNoteEl = document.getElementById('active-note');
+const activeSolfegeEl = document.getElementById('active-solfege');
+const songTabsEl = document.getElementById('song-tabs');
+const songTitleEl = document.getElementById('song-title');
+const songNotesEl = document.getElementById('song-notes');
+const playDemoBtn = document.getElementById('play-demo-btn');
+const restartSongBtn = document.getElementById('restart-song-btn');
+const secretSongbookEl = document.getElementById('secret-songbook');
+const secretSongsListEl = document.getElementById('secret-songs-list');
+const closeSecretBtn = document.getElementById('close-secret-btn');
+
+// Build Ocarina Holes
+NOTES.forEach((n) => {
+  const btn = document.createElement('button');
+  btn.className = 'hole-btn';
+  btn.dataset.key = n.key;
+  btn.style.left = `${n.x}%`;
+  btn.style.top = `${n.y}%`;
+  btn.setAttribute('aria-label', `Key ${n.key}: ${n.note} (${n.solfege})`);
+  btn.innerHTML = `
+    <span class="hole-key">${n.key}</span>
+    <span class="hole-note">${n.note}</span>
+    <span class="hole-solfege">${n.solfege}</span>
+  `;
+
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    startNote(n.key);
+  });
+  btn.addEventListener('pointerup', () => stopNote(n.key));
+  btn.addEventListener('pointerleave', () => stopNote(n.key));
+  btn.addEventListener('pointercancel', () => stopNote(n.key));
+
+  holesGrid.appendChild(btn);
+});
+
+function updateUIForNote(noteObj) {
+  activeNoteEl.textContent = noteObj.note;
+  activeSolfegeEl.textContent = `Key ${noteObj.key} • ${noteObj.solfege}`;
+  const btn = document.querySelector(`.hole-btn[data-key="${noteObj.key}"]`);
+  if (btn) btn.classList.add('active');
+}
+
+// Songbook State
+let currentSong = SONGS[0];
+let songIndex = 0;
+let demoTimer = null;
+
+const SONG_ICONS = {
+  // 1. Zelda's Lullaby — Triforce
+  'zeldas-lullaby': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <polygon points="12,3 7.2,11.5 16.8,11.5"/>
+    <polygon points="7.2,12.2 2.4,20.5 12,20.5"/>
+    <polygon points="16.8,12.2 12,20.5 21.6,20.5"/>
+  </svg>`,
+
+  // 2. Song of Time — Crest (top wings, central diamond, pedestal, side rays)
+  'song-of-time': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M5.5 4.2L8.2 7.5H6.3L4 4.8l1.5-.6zm13 0L20 4.8 17.7 7.5h-1.9l2.7-3.3z"/>
+    <polygon points="12,3.5 14.3,6.6 12,9.7 9.7,6.6"/>
+    <polygon points="12,5.3 13,6.6 12,7.9 11,6.6" fill="#0d0c0a"/>
+    <path d="M9.4 10.6h5.2l-1.3 5h1.8l1.2 4.2H7.7l1.2-4.2h1.8l-1.3-5z"/>
+    <path d="M4.2 10.2l3.8 1.2-.5 1.5-3.8-1.2.5-1.5zm15.6 0l.5 1.5-3.8 1.2-.5-1.5 3.8-1.2zm-16.2 4l4-.2.1 1.6-4 .2-.1-1.6zm16.8 0l-.1 1.6-4-.2.1-1.6 4 .2z"/>
+  </svg>`,
+
+  // 3. Sun's Song — Bold Sun with triangular rays + Crescent Moon at bottom-left
+  'suns-song': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="14.2" cy="9.6" r="3.6"/>
+    <polygon points="14.2,2.5 13,5.1 15.4,5.1"/>
+    <polygon points="14.2,16.7 13,14.1 15.4,14.1"/>
+    <polygon points="21.3,9.6 18.7,8.4 18.7,10.8"/>
+    <polygon points="7.1,9.6 9.7,8.4 9.7,10.8"/>
+    <polygon points="19.3,4.5 16.7,5.7 18.1,7.1"/>
+    <polygon points="9.1,4.5 11.7,5.7 10.3,7.1"/>
+    <polygon points="19.3,14.7 18.1,12.1 16.7,13.5"/>
+    <path d="M3.4 13.8a6.2 6.2 0 0 0 10.6 5.2 4.8 4.8 0 0 1-7.4-6.1 6.2 6.2 0 0 0-3.2.9z"/>
+  </svg>`,
+
+  // 4. Song of Storms — Crisp layered Tornado
+  'song-of-storms': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M5.2 6.8C5.2 4.6 8.6 3.5 12.6 3.5c4.2 0 6.8 1.4 6.8 3.1 0 1.4-2.2 2.4-5.4 2.7-2.6.2-5.4.5-6.2 1.2 1.6-.3 4.2-.2 6.5.2 2.4.4 3.9 1.2 3.9 2.3 0 1.4-2.4 2.4-5.6 2.6-2.4.2-4.2.5-5.1 1.1 1.4-.1 3.3 0 4.8.4 1.8.4 2.8 1.1 2.8 1.9 0 1.2-2.2 2-5.3 2.1l2.8 1.9-5.6-1.3c-1.8-.4-2.3-1.3-2.3-2.1 0-.9 1.3-1.7 3.2-2.1-1.7-.4-2.6-1.2-2.6-2.1 0-.9 1.1-1.7 2.8-2.1-2-.5-3.1-1.4-3.1-2.5 0-1.1 1.1-1.9 2.8-2.3-1.7-.5-2.6-1.3-2.6-2.7z"/>
+  </svg>`,
+
+  // 5. Epona's Song — Horse head facing left with mane tufts
+  'eponas-song': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M13.8 3.2l1.2 2.6 1.8-1.4.3 2.8 2.4 1.2-1.4 1.8 1.6 1.5-1.6 1.6 1.2 1.8-1.8 1.2.4 4.2h-4.6l-.5-4.5-3.2.6-3.1 1.2-2.1-1.8 1.5-2.5 2.7-2.8.8-3.8 2.4-1.5 2-.8zm-4.5 6.8a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/>
+  </svg>`,
+
+  // 6. Saria's Song — Saria profile facing LEFT, pointed ear to the right
+  'sarias-song': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M13.5 3.8c3.6 0 6.2 2.5 6.2 6.2l2.2.8-2.8 2.2c-.3 1.8-1.3 3.2-2.8 4l-.2 3.2h-4.8l.3-3.1-3.1-.5-.5-2-1.8-.6 1.1-2-.8-1.8C6.9 6.6 9.5 3.8 13.5 3.8zm-4.3 5.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/>
+    <path d="M7.5 6.4c2.4-1.2 5.4-1.2 8.2.4l-1 1.3c-2.3-1-4.8-1-7.2-.2V6.4z" fill="#0d0c0a"/>
+  </svg>`,
+
+  // 7. Scarecrow's Song — Dancing Pierre with pointed hat & splayed pose
+  'scarecrows-song': `<svg viewBox="0 0 24 24" fill="currentColor">
+    <polygon points="12,2.5 8.5,6.8 15.5,6.8"/>
+    <rect x="6.5" y="6.8" width="11" height="1.5" rx="0.7"/>
+    <circle cx="12" cy="10.1" r="1.8"/>
+    <path d="M6.2 11.2l3.8 1.2h4l3.5-2 1.2 1.7-3.4 2.2.8 3.2-2.2.3-1.4-2.2-1.6 3.8-2.1-.6 1.6-3.7-1.9 1-1.3-1.4 2.1-1.5-4.1-1.2.4-1.8z"/>
+  </svg>`,
+
+  // 8. Minuet of Forest — 3 cleanly separated swirling green blades
+  'minuet-of-forest': `<svg viewBox="0 0 24 24" fill="#65b864">
+    <path d="M12.3 3.5c3.8.2 6.7 2.8 7 6.2-2.2-1.5-4.8-1.8-7-.8-1.6.7-2.8 2-3.2 3.6-.8-3.4.4-6.9 3.2-9z"/>
+    <path d="M19.8 14.5c-1.8 3.3-5.5 4.8-8.8 3.5 2.4-.9 4-3 4.3-5.4.2-1.7-.3-3.4-1.5-4.6 3.4 1.1 5.8 3.6 6 6.5z"/>
+    <path d="M6.6 17.8c-2.6-2.7-2.7-7.1-.1-9.9-.4 2.6.6 5 2.5 6.4 1.4 1 3.1 1.4 4.8.9-2.2 2.4-5 3.4-7.2 2.6z"/>
+  </svg>`,
+
+  // 9. Bolero of Fire — Bold red crescent flame cradling inner tongues
+  'bolero-of-fire': `<svg viewBox="0 0 24 24" fill="#d9534f">
+    <path d="M14.2 3.2c-5.4.9-9.5 5.4-9.5 11.1 0 3.9 3.1 6.7 7.4 6.7 4.7 0 8.2-3.6 8.2-8.2 0-1.5-.4-2.9-1.1-4.1-.4 1.8-1.6 3.1-3.2 3.6.9-1.8.8-4-.5-5.6-.4 1.6-1.5 2.8-3 3.3-.6-2.4.1-4.9 1.7-6.8z"/>
+  </svg>`,
+
+  // 10. Serenade of Water — 6 distinct thick periwinkle petals
+  'serenade-of-water': `<svg viewBox="0 0 24 24" fill="#6684f2">
+    <polygon points="12,2.5 13.8,6.2 12,10.5 10.2,6.2"/>
+    <polygon points="12,21.5 13.8,17.8 12,13.5 10.2,17.8"/>
+    <polygon points="3.8,7.2 7.8,7.5 10.7,11.2 6.5,11"/>
+    <polygon points="20.2,16.8 16.2,16.5 13.3,12.8 17.5,13"/>
+    <polygon points="3.8,16.8 6.5,13 10.7,12.8 7.8,16.5"/>
+    <polygon points="20.2,7.2 17.5,11 13.3,11.2 16.2,7.5"/>
+  </svg>`,
+
+  // 11. Requiem of Spirit — Full circular amber emblem split by a clean S-curve
+  'requiem-of-spirit': `<svg viewBox="0 0 24 24" fill="#d68847">
+    <path d="M11.6 3.5a8.5 8.5 0 0 0 0 17c-1.8-2.2-1.8-5.1 0-8.5 1.8-3.4 1.8-6.3 0-8.5z"/>
+    <path d="M12.4 20.5a8.5 8.5 0 0 0 0-17c1.8 2.2 1.8 5.1 0 8.5-1.8 3.4-1.8 6.3 0 8.5z"/>
+  </svg>`,
+
+  // 12. Nocturne of Shadow — Bold downward purple triangle with 3 dots
+  'nocturne-of-shadow': `<svg viewBox="0 0 24 24" fill="#9b5de5">
+    <polygon points="6.2,7.5 17.8,7.5 12,17.5"/>
+    <circle cx="12" cy="4.2" r="2.2"/>
+    <circle cx="5.6" cy="18.2" r="2.2"/>
+    <circle cx="18.4" cy="18.2" r="2.2"/>
+  </svg>`,
+
+  // 13. Prelude of Light — 3 inward triangles alternating with 3 circles (circle at top!)
+  'prelude-of-light': `<svg viewBox="0 0 24 24" fill="#d4c254">
+    <circle cx="12" cy="4.8" r="2.2"/>
+    <circle cx="5.4" cy="16.2" r="2.2"/>
+    <circle cx="18.6" cy="16.2" r="2.2"/>
+    <polygon points="5.2,7.4 9.5,8.2 7.2,11.8"/>
+    <polygon points="18.8,7.4 16.8,11.8 14.5,8.2"/>
+    <polygon points="12,14.2 9.4,19.8 14.6,19.8"/>
+  </svg>`,
+};
+
+const MEDALLION_POS = {
+  'zeldas-lullaby': { x: 9, y: 44 },
+  'song-of-time': { x: 22.5, y: 31 },
+  'suns-song': { x: 36.2, y: 22 },
+  'song-of-storms': { x: 50, y: 18 },
+  'eponas-song': { x: 63.8, y: 22 },
+  'sarias-song': { x: 77.5, y: 31 },
+  'scarecrows-song': { x: 91, y: 44 },
+  'minuet-of-forest': { x: 15.5, y: 78 },
+  'bolero-of-fire': { x: 29.3, y: 66 },
+  'serenade-of-water': { x: 43.1, y: 58 },
+  'requiem-of-spirit': { x: 56.9, y: 58 },
+  'nocturne-of-shadow': { x: 70.7, y: 66 },
+  'prelude-of-light': { x: 84.5, y: 78 },
+};
+
+function renderSongTabs() {
+  songTabsEl.innerHTML = '';
+
+  SONGS.forEach((song) => {
+    const pos = MEDALLION_POS[song.id];
+    const tab = document.createElement('button');
+    tab.className = 'song-tab';
+    tab.role = 'tab';
+    tab.title = song.title;
+    tab.style.left = `${pos.x}%`;
+    tab.style.top = `${pos.y}%`;
+    tab.setAttribute('aria-label', song.title);
+    tab.setAttribute('aria-selected', String(song.id === currentSong.id));
+    tab.innerHTML = SONG_ICONS[song.id] || song.title[0];
+    tab.addEventListener('click', () => selectSong(song.id));
+    songTabsEl.appendChild(tab);
+  });
+}
+
+function selectSong(songId) {
+  stopDemo();
+  currentSong =
+    SONGS.find((s) => s.id === songId) ||
+    SECRET_SONGS.find((s) => s.id === songId) ||
+    SONGS[0];
+  songIndex = 0;
+  renderSongTabs();
+  renderSecretSongs();
+  renderSongNotes();
+}
+
+function renderSecretSongs() {
+  secretSongsListEl.innerHTML = '';
+
+  SECRET_SONGS.forEach((song) => {
+    const btn = document.createElement('button');
+    btn.className = 'secret-song-btn';
+    btn.textContent = song.title;
+    btn.setAttribute('aria-selected', String(song.id === currentSong.id));
+    btn.addEventListener('click', () => selectSong(song.id));
+    secretSongsListEl.appendChild(btn);
+  });
+}
+
+function playSecretJingle() {
+  const ctx = getAudioContext();
+  const freqs = [783.99, 739.99, 622.25, 440.0, 415.3, 659.25, 830.61, 1046.5];
+  freqs.forEach((freq, idx) => {
+    const start = ctx.currentTime + idx * 0.085;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.001, start);
+    gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + 0.22);
+  });
+}
+
+function openSecretSongbook() {
+  renderSecretSongs();
+  secretSongbookEl.hidden = false;
+  playSecretJingle();
+  secretSongbookEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+closeSecretBtn.addEventListener('click', () => {
+  secretSongbookEl.hidden = true;
+});
+
+function renderSongNotes() {
+  songTitleEl.textContent = currentSong.title;
+  songNotesEl.innerHTML = '';
+
+  currentSong.notes.forEach((k, idx) => {
+    const chip = document.createElement('span');
+    chip.className = 'song-chip';
+    if (idx < songIndex) chip.classList.add('done');
+    if (idx === songIndex) chip.classList.add('current');
+    chip.textContent = k;
+    songNotesEl.appendChild(chip);
+  });
+
+  // Highlight next guided hole on the ocarina
+  document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
+  if (songIndex < currentSong.notes.length) {
+    const nextKey = currentSong.notes[songIndex];
+    const nextBtn = document.querySelector(`.hole-btn[data-key="${nextKey}"]`);
+    if (nextBtn) nextBtn.classList.add('guided');
+  }
+}
+
+function advanceSongIfMatch(key) {
+  if (demoTimer) return; // Don't double-advance during demo
+  if (songIndex < currentSong.notes.length && currentSong.notes[songIndex] === key) {
+    songIndex += 1;
+    renderSongNotes();
+  }
+}
+
+function stopDemo() {
+  if (demoTimer) {
+    clearTimeout(demoTimer);
+    demoTimer = null;
+  }
+  playDemoBtn.textContent = '▶ Auto-Play';
+}
+
+function runDemoStep() {
+  if (songIndex >= currentSong.notes.length) {
+    stopDemo();
+    return;
+  }
+  const key = currentSong.notes[songIndex];
+  startNote(key);
+  setTimeout(() => stopNote(key), currentSong.tempoMs * 0.72);
+  songIndex += 1;
+  renderSongNotes();
+  demoTimer = setTimeout(runDemoStep, currentSong.tempoMs);
+}
+
+playDemoBtn.addEventListener('click', () => {
+  if (demoTimer) {
+    stopDemo();
+    stopAllNotes();
+    return;
+  }
+  if (songIndex >= currentSong.notes.length) {
+    songIndex = 0;
+    renderSongNotes();
+  }
+  playDemoBtn.textContent = '⏹ Stop';
+  runDemoStep();
+});
+
+restartSongBtn.addEventListener('click', () => {
+  stopDemo();
+  stopAllNotes();
+  songIndex = 0;
+  renderSongNotes();
+});
+
+// Keyboard Controls (1-9 to play, 0 to reset, "secrets" to unlock extra songbook)
+const heldKeys = new Set();
+let secretBuffer = '';
+const SECRET_CODE = 'secrets';
+
+window.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  if (e.key === '0') {
+    stopDemo();
+    stopAllNotes();
+    songIndex = 0;
+    renderSongNotes();
+    return;
+  }
+  if (e.key >= '1' && e.key <= '9') {
+    heldKeys.add(e.key);
+    startNote(e.key);
+    return;
+  }
+  if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-SECRET_CODE.length);
+    if (secretBuffer === SECRET_CODE) {
+      secretBuffer = '';
+      openSecretSongbook();
+    }
+  }
+});
+
+window.addEventListener('keyup', (e) => {
+  if (e.key >= '1' && e.key <= '9') {
+    heldKeys.delete(e.key);
+    stopNote(e.key);
+  }
+});
+
+// Initialize
+renderSongTabs();
+renderSongNotes();

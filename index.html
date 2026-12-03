@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Ocarina — Play with Number Keys</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <polygon points="12,3 7,12 17,12" />
+            <polygon points="7,12 2,21 12,21" />
+            <polygon points="17,12 12,21 22,21" />
+          </svg>
+        </span>
+        <div>
+          <h1>Ocarina of Time</h1>
+          <p class="subtitle">Play with your number keys <kbd>1</kbd>–<kbd>9</kbd> or click the buttons</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- Ocarina Visual + Interactive Note Pads -->
+      <section class="ocarina-card" aria-label="Ocarina Instrument">
+        <div class="note-display">
+          <span id="active-note" class="active-note">—</span>
+          <span id="active-solfege" class="active-solfege">Press 1–9</span>
+        </div>
+
+        <div class="ocarina-stage">
+          <img src="ocarina.jpg" alt="Ocarina of Time" class="ocarina-img" />
+          <div class="holes-overlay" id="holes-grid" role="group" aria-label="Ocarina Notes 1 to 9">
+            <!-- Populated by app.js with organic coordinates -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Songbook & Guided Practice -->
+      <section class="songbook-card" aria-label="Songbook">
+        <div class="songbook-header">
+          <h2>Songbook</h2>
+          <div class="song-tabs" id="song-tabs" role="tablist">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="song-player">
+          <div class="song-meta">
+            <h3 id="song-title">Select a song</h3>
+            <div class="song-actions">
+              <button id="play-demo-btn" class="btn btn-primary">▶ Auto-Play</button>
+              <button id="restart-song-btn" class="btn btn-secondary">↺ Restart</button>
+            </div>
+          </div>
+          <div id="song-notes" class="song-notes" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+          <p class="song-hint">Follow the highlighted number key, or press <strong>Auto-Play</strong> to listen.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden Secret Songbook (unlocked by typing "secrets") -->
+    <section id="secret-songbook" class="secret-songbook-card" aria-label="Secret Songbook" hidden>
+      <div class="secret-header">
+        <h2>Secret Songbook</h2>
+        <button id="close-secret-btn" class="btn btn-secondary" aria-label="Close Secret Songbook">✕</button>
+      </div>
+      <div id="secret-songs-list" class="secret-songs-list">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
