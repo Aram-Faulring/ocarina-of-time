@@ -144,7 +144,7 @@ const SONGS = [
       '1:0.5', '4:0.5', '5:0.5', '6:1.5',
       '1:0.5', '4:0.5', '5:0.5', '6:1.5',
       '5:0.5', '6:0.5', '5:0.5', 'G#4:2', '-:0.5',
-      '9:0.5', '7:0.5', '6:0.5', '5:0.5', '2:0.5', '4:0.5', '4:0.5', '3:1',
+      '9:0.5', '7:0.5', '6:0.5', '5:0.5', '9:0.5', 'G5:0.5', 'G5:0.5', 'F5:1',
       '8:0.5', '6:0.5', '5:0.5', '4:0.5', '3:0.5', '2:0.5', '3:0.5', '2:1.5',
     ],
   },
@@ -168,12 +168,12 @@ const SECRET_SONGS = [
     title: 'Never Gonna Give You Up',
     tempoMs: 300,
     notes: [
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'C5:0.75', 'C5:0.75', 'Bb4:0.75', '5:0.5', '4:1',
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'Bb4:1', 'C5:0.5', '5:0.75', '4:0.5', '4:1', 'D5:0.75', 'C5:1.5',
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'F5:1', '5:0.5', 'Bb4:0.75', '5:0.5', '4:1',
-      '4:0.5', '5:0.5', 'Bb4:0.5', '5:0.5', 'Bb4:1', 'C5:0.5', '5:0.75', '4:0.5', '4:1', 'D5:0.75', 'C5:2',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'C5:0.75', 'C5:0.75', 'Bb4:0.75', '5:0.5', '4:1',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'Bb4:1', '7:0.5', '5:0.75', '4:0.5', '3:0.75', '3:0.5', '7:0.75', 'Bb4:1.5',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'D5:0.75', 'D5:0.75', 'C5:1.5',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'F5:1', '5:0.5', 'Bb4:0.75', '5:0.5', '4:1',
+      '3:0.5', '4:0.5', 'Bb4:0.5', '4:0.5', 'Bb4:1', '7:0.5', '5:0.75', '4:0.5', '3:0.75', '3:0.5', '7:0.75', 'Bb4:2',
     ],
   },
   {
@@ -321,7 +321,7 @@ const SECRET_SONGS = [
     notes: [
       '9:0.5', '9:1', '9:1', '7:0.5', '9:1', 'G5:2', '4:2',
       '7:1.5', '4:1.5', '2:1.5', '5:1', '6:1', 'Bb4:0.5', '5:1',
-      '4:0.75', '9:0.75', 'G5:0.75', 'A5:1', 'F5:0.5', 'G5:1', '9:1', '7:0.5', '8:0.5', '6:1.5',
+      '4:0.7', '9:0.7', 'G5:0.7', 'A5:1', 'F5:0.5', 'G5:0.5', '-:0.5', '9:1', '7:0.5', '8:0.5', '6:1.5',
     ],
   },
   {
@@ -333,10 +333,10 @@ const SECRET_SONGS = [
       '4:1.5', '4:1.5', '3:1', 'F#4:1',
       '4:1.5', '4:1.5', 'Bb4:1', '7:1',
       '4:1.5', '4:1.5', '3:1', 'F#4:1',
-      'Bb5:0.5', 'G5:0.5', '8:3', '-:0.5',
-      'Bb5:0.5', 'G5:0.5', 'C#5:3', '-:0.5',
-      'Bb5:0.5', 'G5:0.5', '7:3', '-:0.5',
-      'Bb4:0.5', '7:2',
+      'Bb5:0.5', 'G5:0.5', '8:3.5', '-:0.5',
+      'Bb5:0.5', 'G5:0.5', 'C#5:3.5', '-:0.5',
+      'Bb5:0.5', 'G5:0.5', '7:3.5', '-:0.5',
+      'Bb4:0.5', '7:2.5',
     ],
   },
   {
@@ -347,7 +347,7 @@ const SECRET_SONGS = [
       '9:0.5', '8:0.5', '9:1.5', '5:1.5', '-:0.5',
       'F5:0.5', '9:0.5', 'F5:0.5', '9:0.5', '8:1.5', '-:0.5',
       'F5:0.5', '9:0.5', 'F5:1.5', '5:1.5', '-:0.5',
-      '8:0.5', '7:0.5', '8:0.5', '7:0.5', '6:0.5', '8:0.5', '7:1.5', '-:0.5',
+      '8:0.5', '7:0.5', '8:0.5', '7:0.5', '6:1.5', '-:0.5',
       '6:0.5', '7:0.5', '8:1.5', '7:0.5', '6:0.5', '5:0.5', 'G#4:0.5', '5:2',
     ],
   },
@@ -585,7 +585,10 @@ function startNote(token) {
     holeKey: noteObj.holeKey,
   });
   updateUIForNote(noteObj);
-  advanceSongIfMatch(noteObj.voiceId);
+}
+
+function getIdlePrompt() {
+  return isFreePlay ? 'Press 1–9' : 'Press Auto-Play';
 }
 
 function stopNote(token, immediate = false) {
@@ -614,6 +617,11 @@ function stopNote(token, immediate = false) {
     const btn = document.querySelector(`.hole-btn[data-key="${voice.holeKey}"]`);
     if (btn) btn.classList.remove('active');
   }
+
+  if (activeVoices.size === 0) {
+    activeNoteEl.textContent = '—';
+    activeSolfegeEl.textContent = getIdlePrompt();
+  }
 }
 
 function stopAllNotes() {
@@ -621,7 +629,7 @@ function stopAllNotes() {
     stopNote(key, true);
   }
   activeNoteEl.textContent = '—';
-  activeSolfegeEl.textContent = 'Press 1–9';
+  activeSolfegeEl.textContent = getIdlePrompt();
 }
 
 // UI Elements
@@ -642,27 +650,12 @@ const secretSongsListEl = document.getElementById('secret-songs-list');
 
 // Build Ocarina Holes
 const heldPointerVoices = new Map();
+const heldKeyVoices = new Map();
 
 function handleManualPlay(token) {
-  if (isFreePlay) {
-    startNote(token);
-    return token;
-  }
-  if (demoTimer) return null;
-
-  while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
-    songIndex += 1;
-  }
-  if (songIndex >= currentSong.notes.length) return null;
-
-  const expected = parseSongStep(currentSong.notes[songIndex]);
-  const expectedResolved = resolvePlayableNote(expected.token);
-  const inputResolved = resolvePlayableNote(token);
-  if (expectedResolved && inputResolved && inputResolved.holeKey === expectedResolved.holeKey) {
-    startNote(expected.token);
-    return expected.token;
-  }
-  return null;
+  if (!isFreePlay) return null;
+  startNote(token);
+  return token;
 }
 
 NOTES.forEach((n) => {
@@ -671,6 +664,8 @@ NOTES.forEach((n) => {
   btn.dataset.key = n.key;
   btn.style.left = `${n.x}%`;
   btn.style.top = `${n.y}%`;
+  btn.disabled = !isFreePlay;
+  btn.tabIndex = isFreePlay ? 0 : -1;
   btn.setAttribute('aria-label', `Key ${n.key}: ${n.note} (${n.solfege})`);
   btn.innerHTML = `
     <span class="hole-key">${n.key}</span>
@@ -724,11 +719,18 @@ function setMode(freePlay) {
   songbookCardEl.hidden = freePlay;
   secretSongbookEl.hidden = freePlay;
 
-  if (freePlay) {
-    stopDemo();
-    stopAllNotes();
-    document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
-  } else {
+  heldPointerVoices.clear();
+  heldKeyVoices.clear();
+  stopDemo();
+  stopAllNotes();
+
+  document.querySelectorAll('.hole-btn').forEach((b) => {
+    b.disabled = !freePlay;
+    b.tabIndex = freePlay ? 0 : -1;
+    if (freePlay) b.classList.remove('guided');
+  });
+
+  if (!freePlay) {
     renderSongNotes();
   }
 }
@@ -899,6 +901,7 @@ function renderSongTabs() {
 function selectSong(songId) {
   if (isFreePlay) setMode(false);
   stopDemo();
+  stopAllNotes();
   currentSong =
     SONGS.find((s) => s.id === songId) ||
     SECRET_SONGS.find((s) => s.id === songId) ||
@@ -952,16 +955,37 @@ function renderSongNotes() {
   songTitleEl.textContent = currentSong.title;
   songNotesEl.innerHTML = '';
 
+  let currentChip = null;
   currentSong.notes.forEach((entry, idx) => {
     const step = parseSongStep(entry);
-    const chip = document.createElement('span');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'song-chip';
     if (step.rest) chip.classList.add('rest');
     if (idx < songIndex) chip.classList.add('done');
-    if (idx === songIndex) chip.classList.add('current');
+    if (idx === songIndex) {
+      chip.classList.add('current');
+      currentChip = chip;
+    }
     chip.textContent = step.label;
+    chip.title = `Jump to note ${idx + 1}`;
+    chip.addEventListener('click', () => {
+      const wasPlaying = Boolean(demoTimer);
+      stopDemo();
+      stopAllNotes();
+      songIndex = idx;
+      renderSongNotes();
+      if (wasPlaying) {
+        playDemoBtn.textContent = '⏹ Stop';
+        runDemoStep();
+      }
+    });
     songNotesEl.appendChild(chip);
   });
+
+  if (currentChip && demoTimer) {
+    currentChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
 
   // Highlight next guided hole on the ocarina
   document.querySelectorAll('.hole-btn').forEach((b) => b.classList.remove('guided'));
@@ -977,38 +1001,23 @@ function renderSongNotes() {
   }
 }
 
-function advanceSongIfMatch(token) {
-  if (isFreePlay || demoTimer) return; // Only advance in Songbook manual play
-  while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
-    songIndex += 1;
-  }
-  if (songIndex < currentSong.notes.length) {
-    const step = parseSongStep(currentSong.notes[songIndex]);
-    if (step.token === token) {
-      songIndex += 1;
-      while (songIndex < currentSong.notes.length && parseSongStep(currentSong.notes[songIndex]).rest) {
-        songIndex += 1;
-      }
-      renderSongNotes();
-    }
-  }
-}
-
-function stopDemo() {
+function stopDemo(keepRinging = false) {
   if (demoTimer) {
     clearTimeout(demoTimer);
     demoTimer = null;
   }
-  for (const t of demoNoteTimers) {
-    clearTimeout(t);
+  if (!keepRinging) {
+    for (const t of demoNoteTimers) {
+      clearTimeout(t);
+    }
+    demoNoteTimers.clear();
   }
-  demoNoteTimers.clear();
   playDemoBtn.textContent = '▶ Auto-Play';
 }
 
 function runDemoStep() {
   if (songIndex >= currentSong.notes.length) {
-    stopDemo();
+    stopDemo(true);
     return;
   }
   const step = parseSongStep(currentSong.notes[songIndex]);
@@ -1031,7 +1040,8 @@ function runDemoStep() {
   demoTimer = setTimeout(runDemoStep, stepMs);
 }
 
-playDemoBtn.addEventListener('click', () => {
+function toggleDemoPlayback() {
+  if (isFreePlay) return;
   if (demoTimer) {
     stopDemo();
     stopAllNotes();
@@ -1043,7 +1053,9 @@ playDemoBtn.addEventListener('click', () => {
   }
   playDemoBtn.textContent = '⏹ Stop';
   runDemoStep();
-});
+}
+
+playDemoBtn.addEventListener('click', toggleDemoPlayback);
 
 restartSongBtn.addEventListener('click', () => {
   stopDemo();
@@ -1052,18 +1064,31 @@ restartSongBtn.addEventListener('click', () => {
   renderSongNotes();
 });
 
-// Keyboard Controls (1-9 to play, Shift+1-9 for sharps, 0 to reset, "secrets" to unlock extra songbook)
-const heldKeyVoices = new Map();
+// Keyboard Controls (1-9 in Free Play, Shift+1-9 for sharps, Space for Auto-Play, 0 to reset, "secrets" to unlock extra songbook)
 let secretBuffer = '';
 const SECRET_CODE = 'secrets';
 
+window.addEventListener('blur', () => {
+  heldPointerVoices.clear();
+  heldKeyVoices.clear();
+  if (isFreePlay) stopAllNotes();
+});
+
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
+  if (e.code === 'Space' && !isFreePlay && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      toggleDemoPlayback();
+      return;
+    }
+  }
   if (e.code === 'Digit0' || e.key === '0') {
     stopDemo();
     stopAllNotes();
     songIndex = 0;
-    renderSongNotes();
+    if (!isFreePlay) renderSongNotes();
     return;
   }
   const digitMatch = /^Digit([1-9])$/.exec(e.code);
@@ -1098,4 +1123,4 @@ window.addEventListener('keyup', (e) => {
 // Initialize
 renderSongTabs();
 renderSecretSongs();
-renderSongNotes();
+setMode(false);
