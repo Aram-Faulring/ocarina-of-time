@@ -591,6 +591,14 @@ function getIdlePrompt() {
   return isFreePlay ? 'Press 1–9' : 'Press Auto-Play';
 }
 
+function resetNoteDisplay() {
+  clearTimeout(noteIdleTimer);
+  noteIdleTimer = null;
+  activeNoteEl.textContent = '—';
+  activeSolfegeEl.textContent = getIdlePrompt();
+  if (noteDisplayEl) noteDisplayEl.classList.remove('is-playing');
+}
+
 function stopNote(token, immediate = false) {
   const voice = activeVoices.get(token);
   if (!voice) return;
@@ -618,9 +626,15 @@ function stopNote(token, immediate = false) {
     if (btn) btn.classList.remove('active');
   }
 
-  if (activeVoices.size === 0) {
-    activeNoteEl.textContent = '—';
-    activeSolfegeEl.textContent = getIdlePrompt();
+  if (activeVoices.size === 0 && !demoTimer) {
+    if (immediate) {
+      resetNoteDisplay();
+    } else {
+      clearTimeout(noteIdleTimer);
+      noteIdleTimer = setTimeout(() => {
+        if (activeVoices.size === 0 && !demoTimer) resetNoteDisplay();
+      }, 140);
+    }
   }
 }
 
@@ -628,8 +642,7 @@ function stopAllNotes() {
   for (const key of Array.from(activeVoices.keys())) {
     stopNote(key, true);
   }
-  activeNoteEl.textContent = '—';
-  activeSolfegeEl.textContent = getIdlePrompt();
+  resetNoteDisplay();
 }
 
 // UI Elements
@@ -638,6 +651,7 @@ const songbookCardEl = document.querySelector('.songbook-card');
 const freePlayBtn = document.getElementById('free-play-btn');
 const songbookModeBtn = document.getElementById('songbook-mode-btn');
 const holesGrid = document.getElementById('holes-grid');
+const noteDisplayEl = document.querySelector('.note-display');
 const activeNoteEl = document.getElementById('active-note');
 const activeSolfegeEl = document.getElementById('active-solfege');
 const songTabsEl = document.getElementById('song-tabs');
@@ -653,6 +667,7 @@ let isFreePlay = false;
 let currentSong = SONGS[0];
 let songIndex = 0;
 let demoTimer = null;
+let noteIdleTimer = null;
 const demoNoteTimers = new Set();
 
 // Build Ocarina Holes
@@ -700,6 +715,9 @@ NOTES.forEach((n) => {
 });
 
 function updateUIForNote(noteObj) {
+  clearTimeout(noteIdleTimer);
+  noteIdleTimer = null;
+  if (noteDisplayEl) noteDisplayEl.classList.add('is-playing');
   activeNoteEl.textContent = noteObj.note;
   const keyLabel = noteObj.key.endsWith('#')
     ? `Shift+${noteObj.holeKey}`
@@ -1013,6 +1031,9 @@ function stopDemo(keepRinging = false) {
     demoNoteTimers.clear();
   }
   playDemoBtn.textContent = '▶ Auto-Play';
+  if (activeVoices.size === 0) {
+    resetNoteDisplay();
+  }
 }
 
 function runDemoStep() {
