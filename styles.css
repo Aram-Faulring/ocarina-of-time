@@ -280,7 +280,7 @@ kbd {
   position: relative;
   width: 100%;
   max-width: 460px;
-  aspect-ratio: 460 / 190;
+  aspect-ratio: 460 / 240;
   margin: 0 auto;
 }
 
