@@ -648,6 +648,13 @@ const restartSongBtn = document.getElementById('restart-song-btn');
 const secretSongbookEl = document.getElementById('secret-songbook');
 const secretSongsListEl = document.getElementById('secret-songs-list');
 
+// Songbook State
+let isFreePlay = false;
+let currentSong = SONGS[0];
+let songIndex = 0;
+let demoTimer = null;
+const demoNoteTimers = new Set();
+
 // Build Ocarina Holes
 const heldPointerVoices = new Map();
 const heldKeyVoices = new Map();
@@ -703,13 +710,6 @@ function updateUIForNote(noteObj) {
   const btn = document.querySelector(`.hole-btn[data-key="${noteObj.holeKey}"]`);
   if (btn) btn.classList.add('active');
 }
-
-// Songbook State
-let isFreePlay = false;
-let currentSong = SONGS[0];
-let songIndex = 0;
-let demoTimer = null;
-const demoNoteTimers = new Set();
 
 function setMode(freePlay) {
   isFreePlay = freePlay;
