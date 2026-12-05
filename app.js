@@ -588,7 +588,9 @@ function startNote(token) {
 }
 
 function getIdlePrompt() {
-  return isFreePlay ? 'Press 1–9' : 'Press Auto-Play';
+  if (isFreePlay) return 'Press 1–9';
+  if (isPractice) return 'Play highlighted hole';
+  return 'Press Auto-Play';
 }
 
 function resetNoteDisplay() {
@@ -657,6 +659,8 @@ const activeSolfegeEl = document.getElementById('active-solfege');
 const songTabsEl = document.getElementById('song-tabs');
 const songTitleEl = document.getElementById('song-title');
 const songNotesEl = document.getElementById('song-notes');
+const practiceBtn = document.getElementById('practice-btn');
+const practiceStatusEl = document.getElementById('practice-status');
 const playDemoBtn = document.getElementById('play-demo-btn');
 const restartSongBtn = document.getElementById('restart-song-btn');
 const secretSongbookEl = document.getElementById('secret-songbook');
@@ -664,19 +668,158 @@ const secretSongsListEl = document.getElementById('secret-songs-list');
 
 // Songbook State
 let isFreePlay = false;
+let isPractice = false;
 let currentSong = SONGS[0];
 let songIndex = 0;
 let demoTimer = null;
 let noteIdleTimer = null;
+let wrongChipTimer = null;
+let practiceHits = 0;
+let practiceTotal = 0;
+let practiceStreak = 0;
 const demoNoteTimers = new Set();
 
 // Build Ocarina Holes
 const heldPointerVoices = new Map();
 const heldKeyVoices = new Map();
 
+function areHolesInteractive() {
+  return isFreePlay || isPractice;
+}
+
+function syncHoleInteractivity() {
+  const interactive = areHolesInteractive();
+  mainStageEl.classList.toggle('practice', isPractice && !isFreePlay);
+  document.querySelectorAll('.hole-btn').forEach((b) => {
+    b.disabled = !interactive;
+    b.tabIndex = interactive ? 0 : -1;
+    if (isFreePlay) b.classList.remove('guided');
+  });
+}
+
+function resetPracticeStats() {
+  practiceHits = 0;
+  practiceTotal = 0;
+  practiceStreak = 0;
+  clearTimeout(wrongChipTimer);
+  wrongChipTimer = null;
+}
+
+function advancePastRests() {
+  while (songIndex < currentSong.notes.length) {
+    const step = parseSongStep(currentSong.notes[songIndex]);
+    if (!step.rest) break;
+    songIndex += 1;
+  }
+}
+
+function updatePracticeStatus(feedbackText = null, isWrong = false) {
+  if (!practiceStatusEl) return;
+  if (!isPractice || isFreePlay) {
+    practiceStatusEl.hidden = true;
+    practiceStatusEl.classList.remove('is-complete', 'is-wrong');
+    practiceStatusEl.textContent = '';
+    return;
+  }
+
+  practiceStatusEl.hidden = false;
+  const accuracy = practiceTotal > 0 ? Math.round((practiceHits / practiceTotal) * 100) : 100;
+  const isComplete = songIndex >= currentSong.notes.length;
+  practiceStatusEl.classList.toggle('is-complete', isComplete && !isWrong);
+  practiceStatusEl.classList.toggle('is-wrong', isWrong);
+
+  if (feedbackText) {
+    practiceStatusEl.textContent = `${feedbackText} • Accuracy ${accuracy}% (${practiceHits}/${practiceTotal})`;
+    return;
+  }
+
+  if (isComplete) {
+    practiceStatusEl.textContent = `Song complete! Accuracy ${accuracy}% (${practiceHits}/${practiceTotal})`;
+    return;
+  }
+
+  const step = parseSongStep(currentSong.notes[songIndex]);
+  const expected = resolvePlayableNote(step.token);
+  const nextLabel = expected ? `Next: Hole ${expected.holeKey} (${expected.note})` : 'Next note';
+  const stats = practiceTotal > 0
+    ? `Accuracy ${accuracy}% • Streak ${practiceStreak}`
+    : 'Press 1–9 or tap the highlighted hole';
+  practiceStatusEl.textContent = `${nextLabel} • ${stats}`;
+}
+
+function setPractice(active) {
+  isPractice = active && !isFreePlay;
+  if (practiceBtn) {
+    practiceBtn.setAttribute('aria-pressed', String(isPractice));
+    practiceBtn.textContent = isPractice ? 'Practicing' : 'Practice';
+  }
+  if (isPractice) {
+    stopDemo();
+    stopAllNotes();
+    if (songIndex >= currentSong.notes.length) {
+      songIndex = 0;
+    }
+    resetPracticeStats();
+    advancePastRests();
+  }
+  syncHoleInteractivity();
+  if (!isFreePlay) {
+    renderSongNotes();
+    updatePracticeStatus();
+    if (activeVoices.size === 0 && !demoTimer) resetNoteDisplay();
+  }
+}
+
+function flashWrongChip() {
+  const currentChip = songNotesEl.querySelector('.song-chip.current');
+  if (!currentChip) return;
+  currentChip.classList.add('wrong');
+  clearTimeout(wrongChipTimer);
+  wrongChipTimer = setTimeout(() => {
+    currentChip.classList.remove('wrong');
+  }, 320);
+}
+
 function handleManualPlay(token) {
-  if (!isFreePlay) return null;
+  if (isFreePlay) {
+    startNote(token);
+    return token;
+  }
+  if (!isPractice) return null;
+
+  if (songIndex >= currentSong.notes.length) {
+    startNote(token);
+    return token;
+  }
+
+  advancePastRests();
+  if (songIndex >= currentSong.notes.length) {
+    startNote(token);
+    return token;
+  }
+
+  const step = parseSongStep(currentSong.notes[songIndex]);
+  const expected = resolvePlayableNote(step.token);
+  const playedHoleKey = token[0];
+  practiceTotal += 1;
+
+  if (expected && playedHoleKey === expected.holeKey) {
+    practiceHits += 1;
+    practiceStreak += 1;
+    startNote(step.token);
+    songIndex += 1;
+    advancePastRests();
+    renderSongNotes();
+    updatePracticeStatus();
+    return step.token;
+  }
+
+  practiceStreak = 0;
   startNote(token);
+  flashWrongChip();
+  if (expected) {
+    updatePracticeStatus(`Try Hole ${expected.holeKey} (${expected.note})`, true);
+  }
   return token;
 }
 
@@ -686,8 +829,8 @@ NOTES.forEach((n) => {
   btn.dataset.key = n.key;
   btn.style.left = `${n.x}%`;
   btn.style.top = `${n.y}%`;
-  btn.disabled = !isFreePlay;
-  btn.tabIndex = isFreePlay ? 0 : -1;
+  btn.disabled = !areHolesInteractive();
+  btn.tabIndex = areHolesInteractive() ? 0 : -1;
   btn.setAttribute('aria-label', `Key ${n.key}: ${n.note} (${n.solfege})`);
   btn.innerHTML = `
     <span class="hole-key">${n.key}</span>
@@ -731,22 +874,24 @@ function updateUIForNote(noteObj) {
 
 function setMode(freePlay) {
   isFreePlay = freePlay;
+  if (freePlay) isPractice = false;
   freePlayBtn.setAttribute('aria-pressed', String(freePlay));
   songbookModeBtn.setAttribute('aria-pressed', String(!freePlay));
   mainStageEl.classList.toggle('free-play', freePlay);
   songbookCardEl.hidden = freePlay;
   secretSongbookEl.hidden = freePlay;
+  if (practiceBtn) {
+    practiceBtn.setAttribute('aria-pressed', String(isPractice));
+    practiceBtn.textContent = isPractice ? 'Practicing' : 'Practice';
+  }
 
   heldPointerVoices.clear();
   heldKeyVoices.clear();
   stopDemo();
   stopAllNotes();
 
-  document.querySelectorAll('.hole-btn').forEach((b) => {
-    b.disabled = !freePlay;
-    b.tabIndex = freePlay ? 0 : -1;
-    if (freePlay) b.classList.remove('guided');
-  });
+  syncHoleInteractivity();
+  updatePracticeStatus();
 
   if (!freePlay) {
     renderSongNotes();
@@ -755,6 +900,9 @@ function setMode(freePlay) {
 
 freePlayBtn.addEventListener('click', () => setMode(true));
 songbookModeBtn.addEventListener('click', () => setMode(false));
+if (practiceBtn) {
+  practiceBtn.addEventListener('click', () => setPractice(!isPractice));
+}
 
 const SONG_ICONS = {
   // 1. Zelda's Lullaby — Triforce
@@ -925,9 +1073,14 @@ function selectSong(songId) {
     SECRET_SONGS.find((s) => s.id === songId) ||
     SONGS[0];
   songIndex = 0;
+  if (isPractice) {
+    resetPracticeStats();
+    advancePastRests();
+  }
   renderSongTabs();
   renderSecretSongs();
   renderSongNotes();
+  updatePracticeStatus();
 }
 
 function renderSecretSongs() {
@@ -966,7 +1119,9 @@ function renderSongNotes() {
       stopDemo();
       stopAllNotes();
       songIndex = idx;
+      if (isPractice) advancePastRests();
       renderSongNotes();
+      updatePracticeStatus();
       if (wasPlaying) {
         playDemoBtn.textContent = '⏹ Stop';
         runDemoStep();
@@ -975,7 +1130,7 @@ function renderSongNotes() {
     songNotesEl.appendChild(chip);
   });
 
-  if (currentChip && demoTimer) {
+  if (currentChip && (demoTimer || isPractice)) {
     currentChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
@@ -1037,6 +1192,7 @@ function runDemoStep() {
 
 function toggleDemoPlayback() {
   if (isFreePlay) return;
+  if (isPractice) setPractice(false);
   if (demoTimer) {
     stopDemo();
     stopAllNotes();
@@ -1056,14 +1212,19 @@ restartSongBtn.addEventListener('click', () => {
   stopDemo();
   stopAllNotes();
   songIndex = 0;
+  if (isPractice) {
+    resetPracticeStats();
+    advancePastRests();
+  }
   renderSongNotes();
+  updatePracticeStatus();
 });
 
-// Keyboard Controls (1-9 in Free Play, Shift+1-9 for sharps, Space for Auto-Play, 0 to reset)
+// Keyboard Controls (1-9 in Free Play / Practice, Shift+1-9 for sharps, Space for Auto-Play, 0 to reset)
 window.addEventListener('blur', () => {
   heldPointerVoices.clear();
   heldKeyVoices.clear();
-  if (isFreePlay) stopAllNotes();
+  if (areHolesInteractive()) stopAllNotes();
 });
 
 window.addEventListener('keydown', (e) => {
@@ -1080,7 +1241,14 @@ window.addEventListener('keydown', (e) => {
     stopDemo();
     stopAllNotes();
     songIndex = 0;
-    if (!isFreePlay) renderSongNotes();
+    if (isPractice) {
+      resetPracticeStats();
+      advancePastRests();
+    }
+    if (!isFreePlay) {
+      renderSongNotes();
+      updatePracticeStatus();
+    }
     return;
   }
   const digitMatch = /^Digit([1-9])$/.exec(e.code);
