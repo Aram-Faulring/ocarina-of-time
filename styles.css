@@ -257,7 +257,7 @@ kbd {
     0 1px 2px rgba(255, 255, 255, 0.18);
 }
 
-.main-stage:not(.free-play) .hole-btn {
+.main-stage:not(.free-play):not(.practice) .hole-btn {
   pointer-events: none;
   cursor: default;
 }
@@ -398,6 +398,41 @@ kbd {
 .song-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+#practice-btn[aria-pressed="true"] {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.practice-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.practice-status[hidden] {
+  display: none;
+}
+
+.practice-status.is-complete {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.practice-status.is-wrong {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(248, 113, 113, 0.12);
 }
 
 .song-notes {
@@ -453,6 +488,12 @@ kbd {
   border-color: var(--gold);
   color: var(--gold);
   transform: scale(1.1);
+}
+
+.song-chip.wrong {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: #f87171;
+  color: #fecaca;
 }
 
 .song-hint {
