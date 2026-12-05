@@ -461,26 +461,7 @@ kbd {
   margin-top: auto;
 }
 
-.footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.footer a:hover {
-  text-decoration: underline;
-}
-
-/* Secret Songbook */
+/* Extra Songbook */
 .secret-songbook-card {
   background: linear-gradient(145deg, rgba(24, 37, 64, 0.96), rgba(15, 23, 42, 0.98));
   border: 1px solid rgba(251, 191, 36, 0.45);
@@ -515,33 +496,10 @@ kbd {
   gap: 12px;
 }
 
-.secret-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.secret-badge {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(251, 191, 36, 0.15);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: var(--gold);
-  font-size: 1.1rem;
-}
-
 .secret-header h2 {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--gold);
-}
-
-.secret-subtitle {
-  font-size: 0.8rem;
-  color: var(--muted);
 }
 
 .secret-songs-list {
@@ -574,15 +532,12 @@ kbd {
   color: var(--gold);
 }
 
-.secret-empty {
-  color: var(--muted);
-  font-size: 0.9rem;
-  padding: 6px 0;
-}
-
 @media (max-width: 600px) {
-  .app-shell {
+  body {
     padding: 14px 12px 32px;
+  }
+
+  .app-shell {
     gap: 14px;
   }
 

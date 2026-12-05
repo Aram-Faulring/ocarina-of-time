@@ -161,7 +161,7 @@ const SONGS = [
   },
 ];
 
-// Extra songs unlocked by typing "secrets"
+// Extra songs displayed in Extra Songbook
 const SECRET_SONGS = [
   {
     id: 'rick-roll',
@@ -943,32 +943,6 @@ function renderSecretSongs() {
   });
 }
 
-function playSecretJingle() {
-  const ctx = getAudioContext();
-  const freqs = [783.99, 739.99, 622.25, 440.0, 415.3, 659.25, 830.61, 1046.5];
-  freqs.forEach((freq, idx) => {
-    const start = ctx.currentTime + idx * 0.085;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, start);
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(start);
-    osc.stop(start + 0.22);
-  });
-}
-
-function openSecretSongbook() {
-  renderSecretSongs();
-  secretSongbookEl.hidden = false;
-  playSecretJingle();
-  secretSongbookEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
 function renderSongNotes() {
   songTitleEl.textContent = currentSong.title;
   songNotesEl.innerHTML = '';
@@ -1085,10 +1059,7 @@ restartSongBtn.addEventListener('click', () => {
   renderSongNotes();
 });
 
-// Keyboard Controls (1-9 in Free Play, Shift+1-9 for sharps, Space for Auto-Play, 0 to reset, "secrets" to unlock extra songbook)
-let secretBuffer = '';
-const SECRET_CODE = 'secrets';
-
+// Keyboard Controls (1-9 in Free Play, Shift+1-9 for sharps, Space for Auto-Play, 0 to reset)
 window.addEventListener('blur', () => {
   heldPointerVoices.clear();
   heldKeyVoices.clear();
@@ -1118,14 +1089,6 @@ window.addEventListener('keydown', (e) => {
     const token = e.shiftKey ? `${baseKey}#` : baseKey;
     const played = handleManualPlay(token);
     if (played) heldKeyVoices.set(baseKey, played);
-    return;
-  }
-  if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
-    secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-SECRET_CODE.length);
-    if (secretBuffer === SECRET_CODE) {
-      secretBuffer = '';
-      openSecretSongbook();
-    }
   }
 });
 
